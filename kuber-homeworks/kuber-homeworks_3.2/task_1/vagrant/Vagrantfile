@@ -1,0 +1,58 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+ssh_pub_key = File.read(File.expand_path("~/.ssh/id_ed25519.pub")).strip
+
+NODES = [
+  { name: "master",   ip: "192.168.56.10", ram: 3072, cpus: 2 },
+  { name: "worker-1", ip: "192.168.56.11", ram: 2048, cpus: 2 },
+  { name: "worker-2", ip: "192.168.56.12", ram: 2048, cpus: 2 },
+  { name: "worker-3", ip: "192.168.56.13", ram: 2048, cpus: 2 },
+  { name: "worker-4", ip: "192.168.56.14", ram: 2048, cpus: 2 }
+]
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  NODES.each do |node|
+    config.vm.define node[:name] do |node_config|
+      node_config.vm.hostname = node[:name]
+      node_config.vm.network "private_network", ip: node[:ip], nic_type: "virtio"
+
+      node_config.vm.provider "virtualbox" do |vb|
+        vb.name = node[:name]
+        vb.memory = node[:ram]
+        vb.cpus = node[:cpus]
+        vb.gui = false
+        vb.customize ["modifyvm", :id, "--paravirtprovider", "hyperv"]
+        vb.customize ["modifyvm", :id, "--nictype1", "virtio"]
+      end
+
+      node_config.vm.provision "shell", inline: <<-SHELL
+        mkdir -p /home/vagrant/.ssh
+        echo "#{ssh_pub_key}" >> /home/vagrant/.ssh/authorized_keys
+        chown -R vagrant:vagrant /home/vagrant/.ssh
+        chmod 700 /home/vagrant/.ssh
+        chmod 600 /home/vagrant/.ssh/authorized_keys
+
+        swapoff -a
+        sed -i '/swap/d' /etc/fstab
+
+        cat <<EOF | tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+        modprobe overlay
+        modprobe br_netfilter
+
+        cat <<EOF | tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+        sysctl --system
+      SHELL
+    end
+  end
+end

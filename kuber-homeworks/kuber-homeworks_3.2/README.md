@@ -17,7 +17,7 @@ sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16
 ```
 
-![Инициализация control-plane через kubeadm init](task_1_screenshot_1)
+<img width="786" height="365" alt="task_1_screenshot_1" src="https://github.com/user-attachments/assets/9b8fa3ce-f8a5-4796-96d3-49ecc59c7cea" />
 
 6. Для обеспечения сетевой связности подов развернут CNI-плагин Flannel. Сетевой драйвер привязан к адаптеру частной сети с помощью ключа `--iface-can-reach=192.168.56.10`.
 7. Рабочие узлы `worker-1`, `worker-2`, `worker-3`, `worker-4` подключены к кластеру командой `kubeadm join`. Для исключения коллизий адресации в параметрах сервиса `kubelet` каждого узла зафиксирован собственный IP-адрес через опцию `--node-ip`.
@@ -27,7 +27,7 @@ sudo kubeadm init \
 kubectl get nodes -o wide
 ```
 
-![Список узлов кластера в статусе Ready с containerd runtime](task_1_screenshot_2)
+<img width="1030" height="120" alt="task_1_screenshot_2" src="https://github.com/user-attachments/assets/afb0a050-ef18-48c5-bafb-cb46551b7fec" />
 
 9. Состояние системных компонентов, сетевого плагина и пода etcd проверено командой `kubectl get pods`:
 
@@ -35,7 +35,7 @@ kubectl get nodes -o wide
 kubectl get pods -A -o wide
 ```
 
-![Системные компоненты кластера и статический под etcd на мастере](task_1_screenshot_3)
+<img width="1023" height="309" alt="task_1_screenshot_3" src="https://github.com/user-attachments/assets/1dd808e5-e572-47e7-8d3b-9b23730ef32c" />
 
 Хранилище `etcd-master` запущено непосредственно на мастер-ноде в виде статического пода с IP-адресом `192.168.56.10`. Все ноды находятся в состоянии `Ready`.
 
@@ -52,7 +52,7 @@ kubectl get pods -A -o wide
 ip a show enp0s8
 ```
 
-![Виртуальный IP 192.168.56.100 на интерфейсе enp0s8 ноды master-1](task_2_screenshot_1)
+<img width="721" height="153" alt="task_2_screenshot_1" src="https://github.com/user-attachments/assets/7e2fb45d-3857-4f64-988a-c7f07e96ccb7" />
 
 4. Первый управляющий узел `master-1` инициализирован через `kubeadm init` с указанием балансируемого эндпоинта `--control-plane-endpoint` и загрузкой общих сертификатов:
 
@@ -71,7 +71,7 @@ sudo kubeadm init \
 kubectl get nodes -o wide
 ```
 
-![Все узлы HA-кластера в статусе Ready с 3 нодами control-plane](task_2_screenshot_2)
+<img width="1030" height="119" alt="task_2_screenshot_2" src="https://github.com/user-attachments/assets/5b53aaa5-1539-4a9f-9b85-154cc6e8442e" />
 
 7. Кворум распределенного хранилища состояния проверен на системных подах:
 
@@ -79,7 +79,7 @@ kubectl get nodes -o wide
 kubectl get pods -n kube-system -l component=etcd -o wide
 ```
 
-![Три экземпляра etcd на мастер-нодах кластера](task_2_screenshot_3)
+<img width="797" height="86" alt="task_2_screenshot_3" src="https://github.com/user-attachments/assets/badd6658-5177-44e8-8e1a-98d03ef3fff4" />
 
 Кластер etcd запущен в три реплики, по одной на каждом мастере.
 
@@ -90,4 +90,4 @@ sudo systemctl stop keepalived # остановка на master-1
 ip -o -4 a show enp0s8 && kubectl get nodes # проверка на master-2
 ```
 
-![Переключение VIP 192.168.56.100 на master-2 и успешный ответ кластера](task_2_screenshot_4)
+<img width="851" height="187" alt="task_2_screenshot_4" src="https://github.com/user-attachments/assets/a5335912-4080-4d7c-ab7a-f79a5ee25ec6" />

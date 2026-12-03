@@ -12,7 +12,7 @@ kubectl apply -f task_1/manifests/00-apps.yaml && \
 kubectl get pods,svc -n app -o wide
 ```
 
-![Развернутые поды и сервисы в namespace app](task_1_screenshot_1)
+<img width="867" height="172" alt="task_1_screenshot_1" src="https://github.com/user-attachments/assets/67a15718-4181-473f-9c83-e46384685170" />
 
 3. До применения ограничений проверена базовая сетевая доступность. По умолчанию весь трафик внутри кластера открыт, поэтому запросы проходят по всем направлениям (включая нежелательный маршрут от `frontend` напрямую в `cache`):
 
@@ -22,7 +22,7 @@ kubectl exec -n app -c network-multitool deploy/frontend -- curl -s -m 3 http://
 kubectl exec -n app -c network-multitool deploy/backend -- curl -s -m 3 http://cache && echo "backend -> cache: OK"
 ```
 
-![Проверка связности компонентов до применения NetworkPolicy](task_1_screenshot_2)
+<img width="975" height="307" alt="task_1_screenshot_2" src="https://github.com/user-attachments/assets/b3ffb236-fae2-4a4a-a30a-55f2b3706430" />
 
 4. Для изоляции трафика подготовлен и применен манифест сетевых политик: [01-network-policy.yaml](task_1/manifests/01-network-policy.yaml).
    Логика правил:
@@ -46,4 +46,4 @@ echo -n "backend -> frontend: " && kubectl exec -n app -c network-multitool depl
   -- curl -s -m 3 http://frontend > /dev/null && echo "UNEXPECTED ACCESS" || echo "BLOCKED (Timeout)"
 ```
 
-![Демонстрация работы NetworkPolicy: разрешенные и заблокированные маршруты](task_1_screenshot_3)
+<img width="943" height="460" alt="task_1_screenshot_3" src="https://github.com/user-attachments/assets/8ea0d27e-e47c-47a1-bb32-fd3eb5141ef3" />

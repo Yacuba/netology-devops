@@ -52,3 +52,4 @@
 * [Практика 6. Настройка приложений и управление доступом в Kubernetes](./kuber-homeworks/kuber-homeworks_2.3/README.md)
 * [Практика 7. Helm](./kuber-homeworks/kuber-homeworks_2.4/README.md)
 * [Практика 8. Компоненты Kubernetes](./kuber-homeworks/kuber-homeworks_3.1/README.md)
+* [Практика 9. Установка Kubernetes](./kuber-homeworks/kuber-homeworks_3.2/README.md)

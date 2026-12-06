@@ -21,7 +21,7 @@ kubectl get pods -l app=netology-app -o wide &&
 kubectl get deployment netology-app -o jsonpath='{range .spec.template.spec.containers[*]}{.name}{": "}{.image}{"\n"}{end}'
 ```
 
-![Развертывание 5 реплик приложения с nginx 1.19 и multitool](task_2_screenshot_1)
+<img width="882" height="373" alt="task_2_screenshot_1" src="https://github.com/user-attachments/assets/35fea89a-4f08-4d08-9a5a-24b9eea4302a" />
 
 3. Выполнено обновление версии веб-сервера до `nginx:1.20`. Благодаря `maxSurge: 100%` контроллер моментально запустил новую группу подов, а `maxUnavailable: 0` исключил деградацию емкости сервиса:
 
@@ -32,7 +32,7 @@ kubectl get pods -l app=netology-app -o wide &&
 kubectl get deployment netology-app -o jsonpath='{range .spec.template.spec.containers[*]}{.name}{": "}{.image}{"\n"}{end}'
 ```
 
-![Быстрое обновление приложения до nginx 1.20](task_2_screenshot_2)
+<img width="903" height="563" alt="task_2_screenshot_2" src="https://github.com/user-attachments/assets/306e9025-1cac-4ded-9eda-f8cf67efe93f" />
 
 4. Проведена попытка обновления образа nginx на заведомо несуществующую версию `nginx:1.50`. Процесс выкатки прерван по таймауту. Новые реплики перешли в состояние `ImagePullBackOff` и `ErrImagePull`. При этом все 5 подов рабочей версии `nginx:1.20` продолжили работу без потери доступности сервиса:
 
@@ -42,7 +42,7 @@ kubectl rollout status deployment netology-app --timeout=30s ||
 kubectl get pods -l app=netology-app -o wide
 ```
 
-![Попытка обновления на несуществующий образ nginx 1.50 и сохранение доступности](task_2_screenshot_3)
+<img width="936" height="290" alt="task_2_screenshot_3" src="https://github.com/user-attachments/assets/2817efb1-d6d4-4f70-a76b-4ae0cd21a704" />
 
 5. Выполнен откат к предыдущей стабильной версии через механизм `rollout undo`. Неисправные поды удалены, приложение вернулось в согласованное состояние с версией `nginx:1.20`:
 
@@ -53,7 +53,7 @@ kubectl get pods -l app=netology-app -o wide &&
 kubectl get deployment netology-app -o jsonpath='{range .spec.template.spec.containers[*]}{.name}{": "}{.image}{"\n"}{end}'
 ```
 
-![Откат Deployment к стабильной версии после сбоя](task_2_screenshot_4)
+<img width="898" height="477" alt="task_2_screenshot_4" src="https://github.com/user-attachments/assets/155bd5c3-79e3-4715-9724-ad9f308f712b" />
 
 ### Задание 3*. Создать Canary deployment
 
@@ -67,7 +67,7 @@ kubectl get deployment netology-app -o jsonpath='{range .spec.template.spec.cont
 kubectl get cm,deploy,svc,ingressroute
 ```
 
-![Развернутые объекты Canary deployment](task_3_screenshot_1)
+<img width="563" height="290" alt="task_3_screenshot_1" src="https://github.com/user-attachments/assets/8af3c8b7-9ced-4650-9a7b-c40db2e09c14" />
 
 6. Проведено тестирование балансировки трафика. Серия HTTP-запросов с заголовком хоста `canary.local` направлена на внешний адрес узла кластера. Контроллер распределил нагрузку строго поровну между `App Version 1` и `App Version 2`:
 
@@ -76,4 +76,4 @@ for i in {1..2}; do curl -s -H "Host: canary.local" http://153.51.176.254/; echo
 for i in {1..50}; do curl -s -H "Host: canary.local" http://153.51.176.254/ | grep -o "App Version [12]"; done | sort | uniq -c
 ```
 
-![Тестирование канареечной балансировки трафика 50 на 50](task_3_screenshot_2)
+<img width="914" height="357" alt="task_3_screenshot_2" src="https://github.com/user-attachments/assets/915c39df-e369-43d3-8463-9331389f2bea" />

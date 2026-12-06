@@ -72,7 +72,7 @@ kubectl get cm,deploy,svc,ingressroute
 6. Проведено тестирование балансировки трафика. Серия HTTP-запросов с заголовком хоста `canary.local` направлена на внешний адрес узла кластера. Контроллер распределил нагрузку строго поровну между `App Version 1` и `App Version 2`:
 
 ```bash
-for i in {1..2}; do curl -s -H "Host: canary.local" http://153.51.176.254/; echo; done && echo "---" && \
+for i in {1..2}; do curl -s -H "Host: canary.local" http://153.51.176.254/; echo; done && echo "---" &&
 for i in {1..50}; do curl -s -H "Host: canary.local" http://153.51.176.254/ | grep -o "App Version [12]"; done | sort | uniq -c
 ```
 

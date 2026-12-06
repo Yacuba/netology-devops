@@ -1,0 +1,15 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: canary-ingress
+spec:
+  routes:
+  - match: Host(`canary.local`)
+    kind: Rule
+    services:
+    - name: app-v1-svc
+      port: 80
+      weight: 50
+    - name: app-v2-svc
+      port: 80
+      weight: 50

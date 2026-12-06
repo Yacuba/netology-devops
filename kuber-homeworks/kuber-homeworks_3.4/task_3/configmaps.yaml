@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-app-v1
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+      <head><title>App V1</title></head>
+      <body>
+        <h1>App Version 1 (Production)</h1>
+      </body>
+    </html>
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-app-v2
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+      <head><title>App V2</title></head>
+      <body>
+        <h1>App Version 2 (Canary)</h1>
+      </body>
+    </html>

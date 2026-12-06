@@ -53,3 +53,4 @@
 * [Практика 7. Helm](./kuber-homeworks/kuber-homeworks_2.4/README.md)
 * [Практика 8. Компоненты Kubernetes](./kuber-homeworks/kuber-homeworks_3.1/README.md)
 * [Практика 9. Установка Kubernetes](./kuber-homeworks/kuber-homeworks_3.2/README.md)
+* [Практика 10. Как работает сеть в K8s](./kuber-homeworks/kuber-homeworks_3.3/README.md)

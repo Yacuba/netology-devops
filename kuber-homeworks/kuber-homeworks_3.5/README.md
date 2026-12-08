@@ -13,7 +13,7 @@ kubectl apply -f files/task.yaml &&
 kubectl get pods -n web && kubectl get pods -n data
 ```
 
-![Статус подов после первичного деплоя](task_1_screenshot_1)
+<img width="534" height="106" alt="task_1_screenshot_1" src="https://github.com/user-attachments/assets/01fec959-ebb3-4628-bd7d-1293e071e26e" />
 
 Поды консьюмера зависли со статусами `ErrImagePull` и `ImagePullBackOff`. Проверка журнала событий пространства имен `web` выявила причину сбоя рантайма containerd:
 
@@ -21,7 +21,7 @@ kubectl get pods -n web && kubectl get pods -n data
 kubectl get events -n web | grep failed
 ```
 
-![События кластера с ошибкой загрузки устаревшего манифеста образа](task_1_screenshot_2)
+<img width="967" height="119" alt="task_1_screenshot_2" src="https://github.com/user-attachments/assets/6665db11-a2a1-4a1c-9054-be75e64454de" />
 
 **Проблема 1 - устаревший образ:** В манифесте указан образ `radial/busyboxplus:curl`. Он собран по устаревшей спецификации Docker Image Manifest v2, Schema 1. Рантайм containerd версии 2.0+ больше не поддерживает данную схему манифестов, из-за чего контейнер не может загрузиться и распаковаться на рабочих нодах.
 
@@ -33,7 +33,7 @@ kubectl get pods -n web && kubectl get pods -n data &&
 kubectl logs -n web deployment/web-consumer --tail=5
 ```
 
-![Ошибка разрешения доменного имени в логах web-consumer](task_1_screenshot_3)
+<img width="846" height="271" alt="task_1_screenshot_3" src="https://github.com/user-attachments/assets/97fa05f0-958d-486f-ad81-94546bb8324e" />
 
 **Проблема 2 - сетевая маршрутизация DNS:** В контейнере выполняется вызов `curl auth-db`. Поды `web-consumer` запущены в пространстве имен `web`. Внутренний DNS-резолвер Kubernetes (CoreDNS) при передаче неквалифицированного имени пытается найти сервис в локальном неймспейсе (`auth-db.web.svc.cluster.local`). Сервис базы `auth-db` расположен в пространстве имен `data`. Короткое имя не резолвится, вызывая ошибку `curl: (6) Could not resolve host: auth-db`.
 
@@ -85,6 +85,6 @@ sleep 15 &&
 kubectl logs -n web deployment/web-consumer --tail=15
 ```
 
-![Вывод логов с ответом веб-сервера nginx](task_1_screenshot_4)
+<img width="540" height="344" alt="task_1_screenshot_4" src="https://github.com/user-attachments/assets/e246d4fe-15ab-47c1-af75-9555be107492" />
 
 Поды получают доступ к сервису `auth-db` в соседнем неймспейсе, в журнале контейнера стабильно фиксируется HTML-ответ страницы Nginx.

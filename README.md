@@ -55,3 +55,4 @@
 * [Практика 9. Установка Kubernetes](./kuber-homeworks/kuber-homeworks_3.2/README.md)
 * [Практика 10. Как работает сеть в K8s](./kuber-homeworks/kuber-homeworks_3.3/README.md)
 * [Практика 11. Обновление приложений](./kuber-homeworks/kuber-homeworks_3.4/README.md)
+* [Практика 12. Troubleshooting](./kuber-homeworks/kuber-homeworks_3.5/README.md)

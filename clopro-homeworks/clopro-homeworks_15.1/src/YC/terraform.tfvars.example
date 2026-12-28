@@ -1,0 +1,5 @@
+cloud_id  = ""
+folder_id = ""
+default_zone = ""
+ssh_public_key_path = ""
+service_account_key_file  =  ""

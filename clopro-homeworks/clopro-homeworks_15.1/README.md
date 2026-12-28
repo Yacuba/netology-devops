@@ -17,12 +17,12 @@
 
 После выполнения `terraform apply` получены назначенные IP адреса ресурсов:
 
-![Вывод команды terraform apply с блоком Outputs](task_1_screenshot_1)
+<img width="431" height="269" alt="task_1_screenshot_1" src="https://github.com/user-attachments/assets/0da1f56e-3a3f-47c5-8103-69dd46dc30bc" />
 
 Выполнено прямое подключение по SSH к публичной ВМ `public-vm`. Доступ во внешнюю сеть проверен через утилиту ping и внешний запрос адреса хоста:
 
-![Проверка подключения к public-vm и доступности сети интернет](task_1_screenshot_2)
+<img width="492" height="190" alt="task_1_screenshot_2" src="https://github.com/user-attachments/assets/4d07b54b-b77e-4548-81a6-83bd4fc05e5c" />
 
 Подключение к приватной ВМ `private-vm` выполнено через публичную ВМ с использованием механизма SSH ProxyJump (`-J`). Вывод сетевой конфигурации подтверждает наличие только приватного адреса `192.168.20.21`. Запрос `curl ifconfig.me` возвращает адрес `62.84.126.158`, принадлежащий NAT-инстансу. Пакеты ICMP доходят до внешнего узла без потерь:
 
-![Проверка сетевого интерфейса private-vm и выхода в сеть через NAT-инстанс](task_1_screenshot_3)
+<img width="674" height="330" alt="task_1_screenshot_3" src="https://github.com/user-attachments/assets/f48ee796-a31f-4a64-b8d4-639b10b2660b" />

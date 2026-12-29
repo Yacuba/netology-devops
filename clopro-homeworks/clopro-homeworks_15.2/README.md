@@ -32,30 +32,30 @@ terraform apply -var="enable_alb=true"
 
 Применение базовой конфигурации (`enable_alb = false`) завершилось созданием 13 ресурсов. В `Outputs` получены ссылка на объект в бакете, внешний адрес NLB `51.250.4.7` и три ВМ в статусе `RUNNING_ACTUAL`:
 
-![Вывод команды terraform apply с блоком Outputs](task_1_screenshot_1)
+<img width="645" height="457" alt="task_1_screenshot_1" src="https://github.com/user-attachments/assets/346f539c-2089-4ddf-b392-bb41c10aeead" />
 
 Прямая доступность файла `catops.png` из интернета проверена запросом `curl -I`. Object Storage возвращает статус `HTTP/2 200` и заголовок `content-type: image/png`:
 
-![Проверка доступности файла в Object Storage через curl](task_1_screenshot_2)
+<img width="391" height="175" alt="task_1_screenshot_2" src="https://github.com/user-attachments/assets/84c1fbf4-400c-46dc-bd7a-76b47efe6086" />
 
 Серия из шести запросов к внешнему адресу `51.250.4.7` подтверждает распределение трафика между всеми тремя узлами группы (`ydur`, `ovan`, `icot`). Каждая страница содержит ссылку на картинку из бакета:
 
-![Проверка балансировки запросов между тремя ВМ через curl](task_1_screenshot_3)
+<img width="1043" height="232" alt="task_1_screenshot_3" src="https://github.com/user-attachments/assets/806fa029-d9e8-4eb7-b4f9-78a69dbedec1" />
 
 Страница, открытая в браузере по адресу `http://51.250.4.7`, отображает имя обслуживающей ВМ и загружает изображение из Object Storage:
 
-![Стартовая страница LAMP с картинкой из бакета, открытая через NLB](task_1_screenshot_4)
+<img width="615" height="455" alt="task_1_screenshot_4" src="https://github.com/user-attachments/assets/b36b6b6a-a51f-4b48-988b-2b01d8ee6f99" />
 
 Для проверки отказоустойчивости удалена ВМ `cl1j0o4kmsgu37gtb4os-ovan`. Сразу после удаления балансировщик продолжил отдавать страницу с оставшегося узла `cl1j0o4kmsgu37gtb4os-ydur`. В логах Instance Group зафиксировано срабатывание проверки (`not found`), переход размера `2 -> 3` и автоматический запуск замены (`DELETED -> CREATING_INSTANCE`):
 
-![Удаление одной ВМ, доступность сайта через NLB и автовосстановление в логах Instance Group](task_1_screenshot_5)
+<img width="972" height="550" alt="task_1_screenshot_5" src="https://github.com/user-attachments/assets/f5f2e2d8-9eb4-4b60-acb0-4e0013033a41" />
 
 ### Пункт 4*. Application Load Balancer
 
 Команда `terraform apply -var="enable_alb=true"` переключила группу ВМ на целевую группу L7-балансировщика и развернула цепочку ресурсов ALB. Внешний адрес балансировщика - `93.77.180.71`, все три машины в статусе `RUNNING_ACTUAL`:
 
-![Вывод terraform apply в режиме enable_alb=true с адресом ALB](task_1_screenshot_6)
+<img width="628" height="454" alt="task_1_screenshot_6" src="https://github.com/user-attachments/assets/32dfe1bd-7007-4fbb-8973-04b94f9a39ae" />
 
 Шесть последовательных запросов к `93.77.180.71` распределились между всеми тремя узлами (`ijyw`, `izit`, `izym`). Заголовок ответа `server: ycalb` подтверждает терминацию HTTP-соединения на L7-балансировщике. В выводе CLI видны активный балансировщик `lamp-application-lb` и целевая группа `lamp-alb-target-group` с тремя целями:
 
-![Проверка L7-балансировки, заголовков ответа и статуса ALB](task_1_screenshot_7)
+<img width="774" height="537" alt="task_1_screenshot_7" src="https://github.com/user-attachments/assets/d77b7186-060b-48ab-b84e-ca06f7f25ddc" />

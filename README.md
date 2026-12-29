@@ -56,3 +56,6 @@
 * [Практика 10. Как работает сеть в K8s](./kuber-homeworks/kuber-homeworks_3.3/README.md)
 * [Практика 11. Обновление приложений](./kuber-homeworks/kuber-homeworks_3.4/README.md)
 * [Практика 12. Troubleshooting](./kuber-homeworks/kuber-homeworks_3.5/README.md)
+
+### Блок «Организация проекта при помощи облачных провайдеров»
+* [Практика 1. Организация сети](./clopro-homeworks/clopro-homeworks_15.1/README.md)

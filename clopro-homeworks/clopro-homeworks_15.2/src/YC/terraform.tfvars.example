@@ -1,0 +1,13 @@
+cloud_id                 = "<cloud_id>"
+folder_id                = "<folder_id>"
+service_account_key_file = "<authorized-key-path>"
+ssh_public_key_path      = "<ssh-public-key-path>"
+
+bucket_name     = "<unique-bucket-name>"
+image_file_path = "./files/sample.png"
+image_file_name = "sample.png"
+
+# Optional (defaults in variables.tf):
+# default_zone       = "ru-central1-a"
+# image_content_type = "image/png"
+# enable_alb         = false

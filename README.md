@@ -60,3 +60,4 @@
 ### Блок «Организация проекта при помощи облачных провайдеров»
 * [Практика 1. Организация сети](./clopro-homeworks/clopro-homeworks_15.1/README.md)
 * [Практика 2. Вычислительные мощности. Балансировщики нагрузки](./clopro-homeworks/clopro-homeworks_15.2/README.md)
+* [Практика 3. Безопасность в облачных провайдерах](./clopro-homeworks/clopro-homeworks_15.3/README.md)
